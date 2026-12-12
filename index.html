@@ -1,0 +1,1262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f5f7"><meta name="description" content="A calm, encouraging 150-problem Codeforces journey.">
+<title>Little by little · Codeforces 150</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",sans-serif;color-scheme:light;--bg:#f5f5f7;--surface:rgba(255,255,255,.82);--solid:#fff;--ink:#1d1d1f;--muted:#777982;--line:rgba(30,35,45,.09);--soft:#f0f0f3;--accent:#2878f0;--accent2:#8d72e8;--green:#25a56a;--gold:#e5a43b;--shadow:0 18px 55px rgba(28,35,52,.07);--radius:24px;--field:#f4f5f7}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101114;--surface:rgba(30,31,36,.86);--solid:#1c1d22;--ink:#f5f5f7;--muted:#9a9ca6;--line:rgba(255,255,255,.09);--soft:#282a30;--accent:#6ba4ff;--accent2:#b19aff;--green:#4ac58a;--gold:#f0bd65;--shadow:0 18px 55px rgba(0,0,0,.25);--field:#26282e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5;transition:background .35s,color .35s;overflow-x:hidden}body:before{content:"";position:fixed;z-index:-1;inset:-20%;pointer-events:none;background:radial-gradient(ellipse at 15% 5%,rgba(123,168,255,.12),transparent 34%),radial-gradient(ellipse at 88% 16%,rgba(183,150,255,.10),transparent 30%);animation:ambient 16s ease-in-out infinite alternate}@keyframes ambient{to{transform:translate3d(2%,1%,0) scale(1.05)}}button,input{font:inherit}button{cursor:pointer}.shell{width:min(1120px,calc(100% - 40px));margin:auto;padding:24px 0 70px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:42px}.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.035em}.brand-mark{width:31px;height:31px;border-radius:10px;background:linear-gradient(145deg,#5795ff,#a38af4);display:grid;place-items:center;color:white;box-shadow:0 5px 15px #6b91e844}.brand-mark svg{width:17px}.top-actions{display:flex;gap:9px;align-items:center}.icon-btn,.quiet-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 13px;backdrop-filter:blur(18px);transition:transform .2s,background .2s}.icon-btn{width:40px;height:40px;display:grid;place-items:center;padding:0}.icon-btn:hover,.quiet-btn:hover{transform:translateY(-2px);background:var(--solid)}.user-chip{color:var(--muted);font-size:12px;padding:0 7px}.hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:32px;padding:38px 40px;background:var(--surface);box-shadow:var(--shadow);backdrop-filter:blur(24px);animation:rise .7s both}.hero:after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;right:-85px;top:-160px;background:radial-gradient(circle,rgba(107,155,255,.22),rgba(168,139,255,.10) 42%,transparent 70%);pointer-events:none}.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--accent)}h1{font-size:clamp(36px,6vw,60px);line-height:1.03;letter-spacing:-.065em;margin:13px 0 12px;font-weight:760;max-width:650px}.hero-copy{font-size:16px;color:var(--muted);max-width:560px;margin:0}.hero-bottom{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:32px;position:relative;z-index:1}.welcome-note{font-size:13px;color:var(--muted)}.welcome-note strong{color:var(--ink);font-weight:650}.primary-btn{border:0;border-radius:999px;padding:12px 19px;background:var(--ink);color:var(--bg);font-weight:650;box-shadow:0 7px 18px rgba(0,0,0,.12);transition:transform .2s,box-shadow .2s}.primary-btn:hover{transform:translateY(-2px);box-shadow:0 11px 25px rgba(0,0,0,.17)}.stats-row{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:14px;margin:18px 0 34px}.stat-card{min-height:130px;border:1px solid var(--line);border-radius:22px;background:var(--surface);padding:20px 22px;box-shadow:var(--shadow);backdrop-filter:blur(20px);animation:rise .7s both;animation-delay:.08s}.stat-label{font-size:12px;color:var(--muted)}.stat-main{display:flex;align-items:baseline;gap:7px;margin-top:7px}.stat-number{font-size:32px;letter-spacing:-.06em;font-weight:730;font-variant-numeric:tabular-nums}.stat-unit{color:var(--muted);font-size:12px}.progress-track{height:7px;border-radius:20px;background:var(--soft);overflow:hidden;margin-top:13px}.progress-fill{height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .8s cubic-bezier(.2,.8,.2,1)}.stat-foot{font-size:11px;color:var(--muted);margin-top:8px}.quote{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);padding:0 3px;margin:0 0 30px}.quote-dot{width:7px;height:7px;background:var(--gold);border-radius:50%;box-shadow:0 0 0 5px color-mix(in srgb,var(--gold) 14%,transparent)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:0 0 15px}.section-kicker{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:700}.section-head h2{font-size:25px;letter-spacing:-.045em;margin:4px 0 0}.section-side{font-size:12px;color:var(--muted)}.focus-card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;padding:22px 24px;border-radius:23px;background:linear-gradient(115deg,rgba(70,130,245,.12),rgba(160,135,240,.12));border:1px solid color-mix(in srgb,var(--accent) 20%,var(--line));margin-bottom:36px;transition:transform .25s}.focus-card:hover{transform:translateY(-2px)}.focus-label{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);font-weight:750}.focus-title{font-size:18px;font-weight:700;letter-spacing:-.025em;margin:5px 0}.focus-meta{font-size:12px;color:var(--muted)}.focus-actions{display:flex;gap:9px;align-items:center}.blue-btn{border:0;border-radius:999px;padding:10px 15px;background:var(--accent);color:white;font-weight:650;text-decoration:none;display:inline-flex;align-items:center;gap:7px;transition:transform .2s}.blue-btn:hover{transform:translateY(-2px)}.phase-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.phase-card{border:1px solid var(--line);border-radius:21px;background:var(--surface);overflow:hidden;box-shadow:0 8px 25px rgba(20,25,40,.035);transition:transform .25s,border-color .25s;animation:rise .55s both}.phase-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}.phase-top{display:flex;align-items:center;gap:14px;padding:18px 19px;cursor:pointer}.phase-orb{width:39px;height:39px;flex:none;border-radius:14px;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 16%,var(--solid)),color-mix(in srgb,var(--accent2) 16%,var(--solid)));display:grid;place-items:center;color:var(--accent);font-weight:750}.phase-info{flex:1;min-width:0}.phase-name{font-weight:700;letter-spacing:-.02em}.phase-desc{font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.phase-count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}.phase-progress{height:3px;background:var(--soft)}.phase-progress span{display:block;height:100%;background:linear-gradient(90deg,var(--green),#82d9ad);transition:width .6s}.phase-list{border-top:1px solid var(--line);padding:5px 12px 10px;display:none}.phase-card.open .phase-list{display:block;animation:fade .25s both}.problem-row{display:grid;grid-template-columns:25px 1fr auto;align-items:center;gap:10px;padding:10px 7px;border-bottom:1px solid var(--line);transition:background .2s}.problem-row:last-child{border-bottom:0}.problem-row:hover{background:color-mix(in srgb,var(--soft) 65%,transparent);border-radius:10px}.tick{appearance:none;width:18px;height:18px;border:1.5px solid #aeb4c0;border-radius:6px;margin:0;cursor:pointer;display:grid;place-items:center;transition:all .2s}.tick:checked{background:var(--green);border-color:var(--green)}.tick:checked:after{content:"✓";color:white;font-size:12px;font-weight:800}.problem-row.done .problem-link{color:var(--muted);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--green) 65%,transparent)}.problem-link{color:var(--ink);font-weight:570;text-decoration:none}.problem-link:hover{color:var(--accent)}.problem-meta{font-size:10px;color:var(--muted);margin-top:2px}.problem-rating{font-size:10px;color:var(--muted);padding:4px 7px;border-radius:7px;background:var(--soft)}.tools-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 15px}.searchbox{flex:1;min-width:190px;position:relative}.searchbox input,.handle-input{width:100%;height:42px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--ink);padding:0 14px;outline:none}.searchbox input:focus,.handle-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 13%,transparent)}.filter-select{height:42px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--ink);padding:0 12px;outline:none}.tiny-btn{height:39px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:0 12px}.tiny-btn:hover{background:var(--soft)}.bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:35px}.info-card{border:1px solid var(--line);border-radius:21px;background:var(--surface);padding:21px}.info-card h3{margin:0 0 12px;font-size:15px;letter-spacing:-.02em}.info-card ul{padding-left:18px;margin:0}.info-card li{color:var(--muted);font-size:12px;margin:8px 0}.handle-area{display:flex;gap:8px;margin-top:12px}.handle-area .handle-input{height:39px;min-width:0}.handle-area button{white-space:nowrap}.sync-status{font-size:11px;color:var(--muted);margin-top:9px;min-height:17px}.footer{margin-top:35px;text-align:center;color:var(--muted);font-size:11px}.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,18px);opacity:0;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:999px;padding:11px 17px;box-shadow:var(--shadow);z-index:20;font-size:13px;transition:all .35s;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}.confetti{position:fixed;z-index:30;pointer-events:none;width:7px;height:11px;border-radius:3px;animation:burst 1.15s ease-out forwards}@keyframes burst{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(540deg);opacity:0}}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@keyframes fade{from{opacity:0}to{opacity:1}}.auth-screen{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:22px;overflow:auto}.auth-card{width:min(420px,100%);border:1px solid var(--line);border-radius:28px;padding:30px;background:var(--surface);box-shadow:var(--shadow);backdrop-filter:blur(24px);animation:rise .55s both}.auth-logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#5795ff,#a38af4);display:grid;place-items:center;color:white;margin-bottom:22px}.auth-card h2{font-size:29px;letter-spacing:-.05em;margin:0 0 7px}.auth-sub{color:var(--muted);margin:0 0 23px;font-size:13px}.field{margin:13px 0}.field label{display:block;font-size:11px;color:var(--muted);font-weight:650;margin-bottom:7px}.field input{width:100%;height:46px;border:1px solid var(--line);border-radius:13px;background:var(--field);color:var(--ink);padding:0 13px;outline:none}.field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 13%,transparent)}.auth-submit{width:100%;height:46px;border:0;border-radius:13px;background:var(--ink);color:var(--bg);font-weight:700;margin-top:9px}.auth-switch{text-align:center;color:var(--muted);font-size:12px;margin-top:17px}.text-btn{border:0;background:none;color:var(--accent);font-weight:650;padding:3px 5px}.auth-error{min-height:18px;color:#e05d5d;font-size:12px;margin-top:10px}.auth-foot{font-size:10px;color:var(--muted);text-align:center;margin-top:18px}.hidden{display:none!important}.spinner{width:13px;height:13px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;display:inline-block;animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:720px){.shell{width:calc(100% - 26px);padding-top:15px}.topbar{margin-bottom:24px}.hero{padding:28px 23px;border-radius:25px}.hero-bottom{align-items:flex-start;flex-direction:column;gap:17px}.stats-row{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:26px}.stat-card{padding:16px;min-height:112px}.stat-card:first-child{grid-column:span 2}.stat-number{font-size:27px}.phase-grid{grid-template-columns:1fr}.bottom-grid{grid-template-columns:1fr}.section-head h2{font-size:22px}.focus-card{grid-template-columns:1fr;padding:19px}.focus-actions{justify-content:flex-start}.section-side{display:none}.user-chip{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="auth-screen" id="authScreen"><form class="auth-card" id="authForm"><div class="auth-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg></div><div class="eyebrow">A little progress, every day</div><h2 id="authTitle">Welcome back.</h2><p class="auth-sub" id="authSubtitle">Sign in and pick up where you left off.</p><div class="field"><label for="username">USERNAME</label><input id="username" autocomplete="username" minlength="3" maxlength="20" required placeholder="your_username"></div><div class="field"><label for="password">PASSWORD</label><input id="password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"></div><button class="auth-submit" id="authSubmit" type="submit">Continue</button><div class="auth-error" id="authError" role="alert"></div><div class="auth-switch"><span id="switchText">New here?</span> <button class="text-btn" type="button" id="switchAuth">Create an account</button></div><div class="auth-foot">Your progress belongs to your account. No email required.</div></form></div>
+<div class="shell hidden" id="appShell">
+<header class="topbar"><div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></span><span>little by little</span></div><div class="top-actions"><span class="user-chip" id="userChip"></span><button class="icon-btn" id="themeToggle" aria-label="Toggle appearance" title="Toggle appearance">◐</button><button class="quiet-btn" id="logoutBtn">Sign out</button></div></header>
+<section class="hero"><div class="eyebrow">Your Codeforces journey · 150 problems</div><h1>Big things happen<br>one problem at a time.</h1><p class="hero-copy">No rush. No leaderboard. Just you, a little curiosity, and the satisfaction of getting better every day.</p><div class="hero-bottom"><div class="welcome-note">Welcome back, <strong id="welcomeName">friend</strong>. Keep your streak alive by showing up.</div><button class="primary-btn" id="continueBtn">Continue your journey <span aria-hidden="true">↗</span></button></div></section>
+<section class="stats-row"><div class="stat-card"><div class="stat-label">Your journey so far</div><div class="stat-main"><span class="stat-number" id="totalDone">0</span><span class="stat-unit">of 150 solved</span></div><div class="progress-track"><div class="progress-fill" id="overallFill"></div></div><div class="stat-foot" id="progressMessage">Every solved problem is a small win.</div></div><div class="stat-card"><div class="stat-label">Still waiting for you</div><div class="stat-main"><span class="stat-number" id="remainingCount">150</span></div><div class="stat-foot">One at a time. You've got this.</div></div><div class="stat-card"><div class="stat-label">Journey completed</div><div class="stat-main"><span class="stat-number" id="percentDone">0%</span></div><div class="stat-foot">Progress, not perfection.</div></div></section>
+<div class="quote"><span class="quote-dot"></span><span id="encouragement">Consistency beats intensity. A little practice today is enough.</span></div>
+<section id="focusSection"><div class="section-head"><div><div class="section-kicker">A gentle nudge</div><h2>Your next little win</h2></div><div class="section-side" id="focusPhase"></div></div><div class="focus-card"><div><div class="focus-label">Up next</div><div class="focus-title" id="nextTitle">4A – Watermelon</div><div class="focus-meta" id="nextMeta">Problem 1 · Beginner foundations · 800</div></div><div class="focus-actions"><a class="blue-btn" id="nextLink" href="https://codeforces.com/problemset/problem/4/A" target="_blank" rel="noopener">Open problem ↗</a></div></div></section>
+<section id="roadmap"><div class="section-head"><div><div class="section-kicker">The roadmap</div><h2>150 steps, thoughtfully arranged.</h2></div><div class="section-side">7 phases · beginner to intermediate</div></div><div class="tools-row"><div class="searchbox"><input type="search" id="search" placeholder="Find a problem or number…" aria-label="Search problems"></div><select class="filter-select" id="phaseFilter"><option value="all">All phases</option></select><select class="filter-select" id="statusFilter"><option value="all">Everything</option><option value="todo">To solve</option><option value="done">Solved</option></select><button class="tiny-btn" id="expandBtn">Expand all</button></div><div class="phase-grid" id="phaseGrid"></div></section>
+<section class="bottom-grid"><div class="info-card"><h3>Connect your Codeforces account</h3><p style="font-size:12px;color:var(--muted);margin:0">We'll look for accepted submissions and tick off matching roadmap problems for you.</p><div class="handle-area"><input class="handle-input" id="cfHandle" placeholder="Codeforces handle" maxlength="24"><button class="blue-btn" id="saveHandle">Save handle</button></div><div class="handle-area"><button class="tiny-btn" id="syncBtn">↻ Sync submissions</button></div><div class="sync-status" id="syncStatus">Manual checkmarks and synced submissions are saved to your account.</div></div><div class="info-card"><h3>A few reminders</h3><ul><li>Give each problem an honest attempt before opening the editorial.</li><li>If you get stuck, learn the idea, close the editorial, and code it yourself.</li><li>Revisit tricky problems after a day or two. Remembering is part of learning.</li><li>Accepted is a milestone. Understanding why it works is the real win.</li></ul></div></section>
+<footer class="footer">150 distinct problems · Built for steady progress, not pressure.</footer></div><div class="toast" id="toast" role="status"></div>
+<script>
+const problems=[
+  {
+    "n": 1,
+    "title": "4A – Watermelon",
+    "url": "https://codeforces.com/problemset/problem/4/A",
+    "phase": 1,
+    "phaseName": "Beginner foundations",
+    "rating": "800"
+  },
+  {
+    "n": 2,
+    "title": "71A – Way Too Long Words",
+    "url": "https://codeforces.com/problemset/problem/71/A",
+    "phase": 1,
+    "phaseName": "Beginner foundations",
+    "rating": "800"
+  },
+  {
+    "n": 3,
+    "title": "231A – Team",
+    "url": "https://codeforces.com/problemset/problem/231/A",
+    "phase": 1,
+    "phaseName": "Beginner foundations",
+    "rating": "800"
+  },
+  {
+    "n": 4,
+    "title": "282A – Bit++",
+    "url": "https://codeforces.com/problemset/problem/282/A",
+    "phase": 1,
+    "phaseName": "Beginner foundations",
+    "rating": "800"
+  },
+  {
+    "n": 5,
+    "title": "50A – Domino Piling",
+    "url": "https://codeforces.com/problemset/problem/50/A",
+    "phase": 1,
+    "phaseName": "Beginner foundations",
+    "rating": "800"
+  },
+  {
+    "n": 6,
+    "title": "158A – Next Round",
+    "url": "https://codeforces.com/problemset/problem/158/A",
+    "phase": 1,
+    "phaseName": "Beginner foundations",
+    "rating": "800"
+  },
+  {
+    "n": 7,
+    "title": "263A – Beautiful Matrix",
+    "url": "https://codeforces.com/problemset/problem/263/A",
+    "phase": 1,
+    "phaseName": "Beginner foundations",
+    "rating": "800"
+  },
+  {
+    "n": 8,
+    "title": "266A – Stones on the Table",
+    "url": "https://codeforces.com/problemset/problem/266/A",
+    "phase": 1,
+    "phaseName": "Beginner foundations",
+    "rating": "800"
+  },
+  {
+    "n": 9,
+    "title": "112A – Petya and Strings",
+    "url": "https://codeforces.com/problemset/problem/112/A",
+    "phase": 1,
+    "phaseName": "Beginner foundations",
+    "rating": "800"
+  },
+  {
+    "n": 10,
+    "title": "339A – Helpful Maths",
+    "url": "https://codeforces.com/problemset/problem/339/A",
+    "phase": 1,
+    "phaseName": "Beginner foundations",
+    "rating": "800"
+  },
+  {
+    "n": 11,
+    "title": "617A – Elephant",
+    "url": "https://codeforces.com/problemset/problem/617/A",
+    "phase": 1,
+    "phaseName": "Beginner foundations",
+    "rating": "800"
+  },
+  {
+    "n": 12,
+    "title": "546A – Soldier and Bananas",
+    "url": "https://codeforces.com/problemset/problem/546/A",
+    "phase": 1,
+    "phaseName": "Beginner foundations",
+    "rating": "800"
+  },
+  {
+    "n": 13,
+    "title": "977A – Wrong Subtraction",
+    "url": "https://codeforces.com/problemset/problem/977/A",
+    "phase": 1,
+    "phaseName": "Beginner foundations",
+    "rating": "800"
+  },
+  {
+    "n": 14,
+    "title": "116A – Tram",
+    "url": "https://codeforces.com/problemset/problem/116/A",
+    "phase": 1,
+    "phaseName": "Beginner foundations",
+    "rating": "800"
+  },
+  {
+    "n": 15,
+    "title": "734A – Anton and Danik",
+    "url": "https://codeforces.com/problemset/problem/734/A",
+    "phase": 1,
+    "phaseName": "Beginner foundations",
+    "rating": "800"
+  },
+  {
+    "n": 16,
+    "title": "110A – Nearly Lucky Number",
+    "url": "https://codeforces.com/problemset/problem/110/A",
+    "phase": 1,
+    "phaseName": "Beginner foundations",
+    "rating": "800"
+  },
+  {
+    "n": 17,
+    "title": "467A – George and Accommodation",
+    "url": "https://codeforces.com/problemset/problem/467/A",
+    "phase": 1,
+    "phaseName": "Beginner foundations",
+    "rating": "800"
+  },
+  {
+    "n": 18,
+    "title": "520A – Pangram",
+    "url": "https://codeforces.com/problemset/problem/520/A",
+    "phase": 1,
+    "phaseName": "Beginner foundations",
+    "rating": "800"
+  },
+  {
+    "n": 19,
+    "title": "59A – Word",
+    "url": "https://codeforces.com/problemset/problem/59/A",
+    "phase": 1,
+    "phaseName": "Beginner foundations",
+    "rating": "800"
+  },
+  {
+    "n": 20,
+    "title": "266B – Queue at the School",
+    "url": "https://codeforces.com/problemset/problem/266/B",
+    "phase": 1,
+    "phaseName": "Beginner foundations",
+    "rating": "800"
+  },
+  {
+    "n": 21,
+    "title": "785A – Anton and Polyhedrons",
+    "url": "https://codeforces.com/problemset/problem/785/A",
+    "phase": 2,
+    "phaseName": "Basic implementation",
+    "rating": "800–900"
+  },
+  {
+    "n": 22,
+    "title": "791A – Bear and Big Brother",
+    "url": "https://codeforces.com/problemset/problem/791/A",
+    "phase": 2,
+    "phaseName": "Basic implementation",
+    "rating": "800–900"
+  },
+  {
+    "n": 23,
+    "title": "732A – Buy a Shovel",
+    "url": "https://codeforces.com/problemset/problem/732/A",
+    "phase": 2,
+    "phaseName": "Basic implementation",
+    "rating": "800–900"
+  },
+  {
+    "n": 24,
+    "title": "427A – Police Recruits",
+    "url": "https://codeforces.com/problemset/problem/427/A",
+    "phase": 2,
+    "phaseName": "Basic implementation",
+    "rating": "800–900"
+  },
+  {
+    "n": 25,
+    "title": "41A – Translation",
+    "url": "https://codeforces.com/problemset/problem/41/A",
+    "phase": 2,
+    "phaseName": "Basic implementation",
+    "rating": "800–900"
+  },
+  {
+    "n": 26,
+    "title": "136A – Presents",
+    "url": "https://codeforces.com/problemset/problem/136/A",
+    "phase": 2,
+    "phaseName": "Basic implementation",
+    "rating": "800–900"
+  },
+  {
+    "n": 27,
+    "title": "236A – Boy or Girl",
+    "url": "https://codeforces.com/problemset/problem/236/A",
+    "phase": 2,
+    "phaseName": "Basic implementation",
+    "rating": "800–900"
+  },
+  {
+    "n": 28,
+    "title": "405A – Gravity Flip",
+    "url": "https://codeforces.com/problemset/problem/405/A",
+    "phase": 2,
+    "phaseName": "Basic implementation",
+    "rating": "800–900"
+  },
+  {
+    "n": 29,
+    "title": "160A – Twins",
+    "url": "https://codeforces.com/problemset/problem/160/A",
+    "phase": 2,
+    "phaseName": "Basic implementation",
+    "rating": "800–900"
+  },
+  {
+    "n": 30,
+    "title": "271A – Beautiful Year",
+    "url": "https://codeforces.com/problemset/problem/271/A",
+    "phase": 2,
+    "phaseName": "Basic implementation",
+    "rating": "800–900"
+  },
+  {
+    "n": 31,
+    "title": "144A – Arrival of the General",
+    "url": "https://codeforces.com/problemset/problem/144/A",
+    "phase": 2,
+    "phaseName": "Basic implementation",
+    "rating": "800–900"
+  },
+  {
+    "n": 32,
+    "title": "151A – Soft Drinking",
+    "url": "https://codeforces.com/problemset/problem/151/A",
+    "phase": 2,
+    "phaseName": "Basic implementation",
+    "rating": "800–900"
+  },
+  {
+    "n": 33,
+    "title": "228A – Is your horseshoe on the other hoof?",
+    "url": "https://codeforces.com/problemset/problem/228/A",
+    "phase": 2,
+    "phaseName": "Basic implementation",
+    "rating": "800–900"
+  },
+  {
+    "n": 34,
+    "title": "469A – I Wanna Be the Guy",
+    "url": "https://codeforces.com/problemset/problem/469/A",
+    "phase": 2,
+    "phaseName": "Basic implementation",
+    "rating": "800–900"
+  },
+  {
+    "n": 35,
+    "title": "155A – I_love\\_%username%",
+    "url": "https://codeforces.com/problemset/problem/155/A",
+    "phase": 2,
+    "phaseName": "Basic implementation",
+    "rating": "800–900"
+  },
+  {
+    "n": 36,
+    "title": "61A – Ultra-Fast Mathematician",
+    "url": "https://codeforces.com/problemset/problem/61/A",
+    "phase": 2,
+    "phaseName": "Basic implementation",
+    "rating": "800–900"
+  },
+  {
+    "n": 37,
+    "title": "200B – Drinks",
+    "url": "https://codeforces.com/problemset/problem/200/B",
+    "phase": 2,
+    "phaseName": "Basic implementation",
+    "rating": "800–900"
+  },
+  {
+    "n": 38,
+    "title": "275A – Lights Out",
+    "url": "https://codeforces.com/problemset/problem/275/A",
+    "phase": 2,
+    "phaseName": "Basic implementation",
+    "rating": "800–900"
+  },
+  {
+    "n": 39,
+    "title": "268A – Games",
+    "url": "https://codeforces.com/problemset/problem/268/A",
+    "phase": 2,
+    "phaseName": "Basic implementation",
+    "rating": "800–900"
+  },
+  {
+    "n": 40,
+    "title": "381A – Sereja and Dima",
+    "url": "https://codeforces.com/problemset/problem/381/A",
+    "phase": 2,
+    "phaseName": "Basic implementation",
+    "rating": "800–900"
+  },
+  {
+    "n": 41,
+    "title": "580A – Kefa and First Steps",
+    "url": "https://codeforces.com/problemset/problem/580/A",
+    "phase": 3,
+    "phaseName": "Stronger logic",
+    "rating": "900–1000"
+  },
+  {
+    "n": 42,
+    "title": "230A – Dragons",
+    "url": "https://codeforces.com/problemset/problem/230/A",
+    "phase": 3,
+    "phaseName": "Stronger logic",
+    "rating": "900–1000"
+  },
+  {
+    "n": 43,
+    "title": "479A – Expression",
+    "url": "https://codeforces.com/problemset/problem/479/A",
+    "phase": 3,
+    "phaseName": "Stronger logic",
+    "rating": "900–1000"
+  },
+  {
+    "n": 44,
+    "title": "1A – Theatre Square",
+    "url": "https://codeforces.com/problemset/problem/1/A",
+    "phase": 3,
+    "phaseName": "Stronger logic",
+    "rating": "900–1000"
+  },
+  {
+    "n": 45,
+    "title": "1352A – Sum of Round Numbers",
+    "url": "https://codeforces.com/problemset/problem/1352/A",
+    "phase": 3,
+    "phaseName": "Stronger logic",
+    "rating": "900–1000"
+  },
+  {
+    "n": 46,
+    "title": "1328A – Divisibility Problem",
+    "url": "https://codeforces.com/problemset/problem/1328/A",
+    "phase": 3,
+    "phaseName": "Stronger logic",
+    "rating": "900–1000"
+  },
+  {
+    "n": 47,
+    "title": "486A – Calculating Function",
+    "url": "https://codeforces.com/problemset/problem/486/A",
+    "phase": 3,
+    "phaseName": "Stronger logic",
+    "rating": "900–1000"
+  },
+  {
+    "n": 48,
+    "title": "499A – Watching a Movie",
+    "url": "https://codeforces.com/problemset/problem/499/A",
+    "phase": 3,
+    "phaseName": "Stronger logic",
+    "rating": "900–1000"
+  },
+  {
+    "n": 49,
+    "title": "448A – Rewards",
+    "url": "https://codeforces.com/problemset/problem/448/A",
+    "phase": 3,
+    "phaseName": "Stronger logic",
+    "rating": "900–1000"
+  },
+  {
+    "n": 50,
+    "title": "344A – Magnets",
+    "url": "https://codeforces.com/problemset/problem/344/A",
+    "phase": 3,
+    "phaseName": "Stronger logic",
+    "rating": "900–1000"
+  },
+  {
+    "n": 51,
+    "title": "466A – Cheap Travel",
+    "url": "https://codeforces.com/problemset/problem/466/A",
+    "phase": 3,
+    "phaseName": "Stronger logic",
+    "rating": "900–1000"
+  },
+  {
+    "n": 52,
+    "title": "490A – Team Olympiad",
+    "url": "https://codeforces.com/problemset/problem/490/A",
+    "phase": 3,
+    "phaseName": "Stronger logic",
+    "rating": "900–1000"
+  },
+  {
+    "n": 53,
+    "title": "734B – Anton and Digits",
+    "url": "https://codeforces.com/problemset/problem/734/B",
+    "phase": 3,
+    "phaseName": "Stronger logic",
+    "rating": "900–1000"
+  },
+  {
+    "n": 54,
+    "title": "339B – Xenia and Ringroad",
+    "url": "https://codeforces.com/problemset/problem/339/B",
+    "phase": 3,
+    "phaseName": "Stronger logic",
+    "rating": "900–1000"
+  },
+  {
+    "n": 55,
+    "title": "510A – Fox And Snake",
+    "url": "https://codeforces.com/problemset/problem/510/A",
+    "phase": 3,
+    "phaseName": "Stronger logic",
+    "rating": "900–1000"
+  },
+  {
+    "n": 56,
+    "title": "58A – Chat room",
+    "url": "https://codeforces.com/problemset/problem/58/A",
+    "phase": 3,
+    "phaseName": "Stronger logic",
+    "rating": "900–1000"
+  },
+  {
+    "n": 57,
+    "title": "96A – Football",
+    "url": "https://codeforces.com/problemset/problem/96/A",
+    "phase": 3,
+    "phaseName": "Stronger logic",
+    "rating": "900–1000"
+  },
+  {
+    "n": 58,
+    "title": "131A – cAPS lOCK",
+    "url": "https://codeforces.com/problemset/problem/131/A",
+    "phase": 3,
+    "phaseName": "Stronger logic",
+    "rating": "900–1000"
+  },
+  {
+    "n": 59,
+    "title": "122A – Lucky Division",
+    "url": "https://codeforces.com/problemset/problem/122/A",
+    "phase": 3,
+    "phaseName": "Stronger logic",
+    "rating": "900–1000"
+  },
+  {
+    "n": 60,
+    "title": "337A – Puzzles",
+    "url": "https://codeforces.com/problemset/problem/337/A",
+    "phase": 3,
+    "phaseName": "Stronger logic",
+    "rating": "900–1000"
+  },
+  {
+    "n": 61,
+    "title": "118A – String Task",
+    "url": "https://codeforces.com/problemset/problem/118/A",
+    "phase": 4,
+    "phaseName": "Intermediate implementation",
+    "rating": "1000–1100"
+  },
+  {
+    "n": 62,
+    "title": "580B – Kefa and Company",
+    "url": "https://codeforces.com/problemset/problem/580/B",
+    "phase": 4,
+    "phaseName": "Intermediate implementation",
+    "rating": "1000–1100"
+  },
+  {
+    "n": 63,
+    "title": "617B – Chocolate",
+    "url": "https://codeforces.com/problemset/problem/617/B",
+    "phase": 4,
+    "phaseName": "Intermediate implementation",
+    "rating": "1000–1100"
+  },
+  {
+    "n": 64,
+    "title": "676A – Nicholas and Permutation",
+    "url": "https://codeforces.com/problemset/problem/676/A",
+    "phase": 4,
+    "phaseName": "Intermediate implementation",
+    "rating": "1000–1100"
+  },
+  {
+    "n": 65,
+    "title": "677A – Vanya and Fence",
+    "url": "https://codeforces.com/problemset/problem/677/A",
+    "phase": 4,
+    "phaseName": "Intermediate implementation",
+    "rating": "1000–1100"
+  },
+  {
+    "n": 66,
+    "title": "699A – Launch of Collider",
+    "url": "https://codeforces.com/problemset/problem/699/A",
+    "phase": 4,
+    "phaseName": "Intermediate implementation",
+    "rating": "1000–1100"
+  },
+  {
+    "n": 67,
+    "title": "707A – Brain's Photos",
+    "url": "https://codeforces.com/problemset/problem/707/A",
+    "phase": 4,
+    "phaseName": "Intermediate implementation",
+    "rating": "1000–1100"
+  },
+  {
+    "n": 68,
+    "title": "709A – Juicer",
+    "url": "https://codeforces.com/problemset/problem/709/A",
+    "phase": 4,
+    "phaseName": "Intermediate implementation",
+    "rating": "1000–1100"
+  },
+  {
+    "n": 69,
+    "title": "732B – Cormen—The Best Friend Of a Man",
+    "url": "https://codeforces.com/problemset/problem/732/B",
+    "phase": 4,
+    "phaseName": "Intermediate implementation",
+    "rating": "1000–1100"
+  },
+  {
+    "n": 70,
+    "title": "750A – New Year and Hurry",
+    "url": "https://codeforces.com/problemset/problem/750/A",
+    "phase": 4,
+    "phaseName": "Intermediate implementation",
+    "rating": "1000–1100"
+  },
+  {
+    "n": 71,
+    "title": "1352B – Same Parity",
+    "url": "https://codeforces.com/problemset/problem/1352/B",
+    "phase": 4,
+    "phaseName": "Intermediate implementation",
+    "rating": "1000–1100"
+  },
+  {
+    "n": 72,
+    "title": "139A – Petr and Book",
+    "url": "https://codeforces.com/problemset/problem/139/A",
+    "phase": 4,
+    "phaseName": "Intermediate implementation",
+    "rating": "1000–1100"
+  },
+  {
+    "n": 73,
+    "title": "451A – Game With Sticks",
+    "url": "https://codeforces.com/problemset/problem/451/A",
+    "phase": 4,
+    "phaseName": "Intermediate implementation",
+    "rating": "1000–1100"
+  },
+  {
+    "n": 74,
+    "title": "467B – Fedor and New Game",
+    "url": "https://codeforces.com/problemset/problem/467/B",
+    "phase": 4,
+    "phaseName": "Intermediate implementation",
+    "rating": "1000–1100"
+  },
+  {
+    "n": 75,
+    "title": "474A – Keyboard",
+    "url": "https://codeforces.com/problemset/problem/474/A",
+    "phase": 4,
+    "phaseName": "Intermediate implementation",
+    "rating": "1000–1100"
+  },
+  {
+    "n": 76,
+    "title": "996A – Hit the Lottery",
+    "url": "https://codeforces.com/problemset/problem/996/A",
+    "phase": 4,
+    "phaseName": "Intermediate implementation",
+    "rating": "1000–1100"
+  },
+  {
+    "n": 77,
+    "title": "977B – Two-gram",
+    "url": "https://codeforces.com/problemset/problem/977/B",
+    "phase": 4,
+    "phaseName": "Intermediate implementation",
+    "rating": "1000–1100"
+  },
+  {
+    "n": 78,
+    "title": "1030A – In Search of an Easy Problem",
+    "url": "https://codeforces.com/problemset/problem/1030/A",
+    "phase": 4,
+    "phaseName": "Intermediate implementation",
+    "rating": "1000–1100"
+  },
+  {
+    "n": 79,
+    "title": "1005B – Delete from the Left",
+    "url": "https://codeforces.com/problemset/problem/1005/B",
+    "phase": 4,
+    "phaseName": "Intermediate implementation",
+    "rating": "1000–1100"
+  },
+  {
+    "n": 80,
+    "title": "1352C – K-th Not Divisible by n",
+    "url": "https://codeforces.com/problemset/problem/1352/C",
+    "phase": 4,
+    "phaseName": "Intermediate implementation",
+    "rating": "1000–1100"
+  },
+  {
+    "n": 81,
+    "title": "230B – T-primes",
+    "url": "https://codeforces.com/problemset/problem/230/B",
+    "phase": 5,
+    "phaseName": "Problem-solving patterns",
+    "rating": "1100–1200"
+  },
+  {
+    "n": 82,
+    "title": "520B – Two Buttons",
+    "url": "https://codeforces.com/problemset/problem/520/B",
+    "phase": 5,
+    "phaseName": "Problem-solving patterns",
+    "rating": "1100–1200"
+  },
+  {
+    "n": 83,
+    "title": "702A – Maximum Increase",
+    "url": "https://codeforces.com/problemset/problem/702/A",
+    "phase": 5,
+    "phaseName": "Problem-solving patterns",
+    "rating": "1100–1200"
+  },
+  {
+    "n": 84,
+    "title": "777A – Shell Game",
+    "url": "https://codeforces.com/problemset/problem/777/A",
+    "phase": 5,
+    "phaseName": "Problem-solving patterns",
+    "rating": "1100–1200"
+  },
+  {
+    "n": 85,
+    "title": "489B – BerSU Ball",
+    "url": "https://codeforces.com/problemset/problem/489/B",
+    "phase": 5,
+    "phaseName": "Problem-solving patterns",
+    "rating": "1100–1200"
+  },
+  {
+    "n": 86,
+    "title": "492B – Vanya and Lanterns",
+    "url": "https://codeforces.com/problemset/problem/492/B",
+    "phase": 5,
+    "phaseName": "Problem-solving patterns",
+    "rating": "1100–1200"
+  },
+  {
+    "n": 87,
+    "title": "474B – Worms",
+    "url": "https://codeforces.com/problemset/problem/474/B",
+    "phase": 5,
+    "phaseName": "Problem-solving patterns",
+    "rating": "1100–1200"
+  },
+  {
+    "n": 88,
+    "title": "706B – Interesting Drink",
+    "url": "https://codeforces.com/problemset/problem/706/B",
+    "phase": 5,
+    "phaseName": "Problem-solving patterns",
+    "rating": "1100–1200"
+  },
+  {
+    "n": 89,
+    "title": "433B – Kuriyama Mirai's Stones",
+    "url": "https://codeforces.com/problemset/problem/433/B",
+    "phase": 5,
+    "phaseName": "Problem-solving patterns",
+    "rating": "1100–1200"
+  },
+  {
+    "n": 90,
+    "title": "459B – Pashmak and Flowers",
+    "url": "https://codeforces.com/problemset/problem/459/B",
+    "phase": 5,
+    "phaseName": "Problem-solving patterns",
+    "rating": "1100–1200"
+  },
+  {
+    "n": 91,
+    "title": "450A – Jzzhu and Children",
+    "url": "https://codeforces.com/problemset/problem/450/A",
+    "phase": 5,
+    "phaseName": "Problem-solving patterns",
+    "rating": "1100–1200"
+  },
+  {
+    "n": 92,
+    "title": "5A – Chat Server's Outgoing Traffic",
+    "url": "https://codeforces.com/problemset/problem/5/A",
+    "phase": 5,
+    "phaseName": "Problem-solving patterns",
+    "rating": "1100–1200"
+  },
+  {
+    "n": 93,
+    "title": "1399C – Boats Competition",
+    "url": "https://codeforces.com/problemset/problem/1399/C",
+    "phase": 5,
+    "phaseName": "Problem-solving patterns",
+    "rating": "1100–1200"
+  },
+  {
+    "n": 94,
+    "title": "1411B – Fair Numbers",
+    "url": "https://codeforces.com/problemset/problem/1411/B",
+    "phase": 5,
+    "phaseName": "Problem-solving patterns",
+    "rating": "1100–1200"
+  },
+  {
+    "n": 95,
+    "title": "1490A – Dense Array",
+    "url": "https://codeforces.com/problemset/problem/1490/A",
+    "phase": 5,
+    "phaseName": "Problem-solving patterns",
+    "rating": "1100–1200"
+  },
+  {
+    "n": 96,
+    "title": "1490B – Balanced Remainder",
+    "url": "https://codeforces.com/problemset/problem/1490/B",
+    "phase": 5,
+    "phaseName": "Problem-solving patterns",
+    "rating": "1100–1200"
+  },
+  {
+    "n": 97,
+    "title": "1367C – Social Distance",
+    "url": "https://codeforces.com/problemset/problem/1367/C",
+    "phase": 5,
+    "phaseName": "Problem-solving patterns",
+    "rating": "1100–1200"
+  },
+  {
+    "n": 98,
+    "title": "1472D – Even-Odd Game",
+    "url": "https://codeforces.com/problemset/problem/1472/D",
+    "phase": 5,
+    "phaseName": "Problem-solving patterns",
+    "rating": "1100–1200"
+  },
+  {
+    "n": 99,
+    "title": "1520C – Not Adjacent Matrix",
+    "url": "https://codeforces.com/problemset/problem/1520/C",
+    "phase": 5,
+    "phaseName": "Problem-solving patterns",
+    "rating": "1100–1200"
+  },
+  {
+    "n": 100,
+    "title": "1560C – Infinity Table",
+    "url": "https://codeforces.com/problemset/problem/1560/C",
+    "phase": 5,
+    "phaseName": "Problem-solving patterns",
+    "rating": "1100–1200"
+  },
+  {
+    "n": 101,
+    "title": "279B – Books",
+    "url": "https://codeforces.com/problemset/problem/279/B",
+    "phase": 6,
+    "phaseName": "Upper intermediate",
+    "rating": "1200–1400"
+  },
+  {
+    "n": 102,
+    "title": "474C – Captain Marmot",
+    "url": "https://codeforces.com/problemset/problem/474/C",
+    "phase": 6,
+    "phaseName": "Upper intermediate",
+    "rating": "1200–1400"
+  },
+  {
+    "n": 103,
+    "title": "363B – Fence",
+    "url": "https://codeforces.com/problemset/problem/363/B",
+    "phase": 6,
+    "phaseName": "Upper intermediate",
+    "rating": "1200–1400"
+  },
+  {
+    "n": 104,
+    "title": "371C – Hamburgers",
+    "url": "https://codeforces.com/problemset/problem/371/C",
+    "phase": 6,
+    "phaseName": "Upper intermediate",
+    "rating": "1200–1400"
+  },
+  {
+    "n": 105,
+    "title": "448B – Suffix Structures",
+    "url": "https://codeforces.com/problemset/problem/448/B",
+    "phase": 6,
+    "phaseName": "Upper intermediate",
+    "rating": "1200–1400"
+  },
+  {
+    "n": 106,
+    "title": "16B – Burglar and Matches",
+    "url": "https://codeforces.com/problemset/problem/16/B",
+    "phase": 6,
+    "phaseName": "Upper intermediate",
+    "rating": "1200–1400"
+  },
+  {
+    "n": 107,
+    "title": "313B – Ilya and Queries",
+    "url": "https://codeforces.com/problemset/problem/313/B",
+    "phase": 6,
+    "phaseName": "Upper intermediate",
+    "rating": "1200–1400"
+  },
+  {
+    "n": 108,
+    "title": "433A – Kitahara Haruki's Gift",
+    "url": "https://codeforces.com/problemset/problem/433/A",
+    "phase": 6,
+    "phaseName": "Upper intermediate",
+    "rating": "1200–1400"
+  },
+  {
+    "n": 109,
+    "title": "476B – Dreamoon and WiFi",
+    "url": "https://codeforces.com/problemset/problem/476/B",
+    "phase": 6,
+    "phaseName": "Upper intermediate",
+    "rating": "1200–1400"
+  },
+  {
+    "n": 110,
+    "title": "479B – Towers",
+    "url": "https://codeforces.com/problemset/problem/479/B",
+    "phase": 6,
+    "phaseName": "Upper intermediate",
+    "rating": "1200–1400"
+  },
+  {
+    "n": 111,
+    "title": "545C – Woodcutters",
+    "url": "https://codeforces.com/problemset/problem/545/C",
+    "phase": 6,
+    "phaseName": "Upper intermediate",
+    "rating": "1200–1400"
+  },
+  {
+    "n": 112,
+    "title": "580C – Kefa and Park",
+    "url": "https://codeforces.com/problemset/problem/580/C",
+    "phase": 6,
+    "phaseName": "Upper intermediate",
+    "rating": "1200–1400"
+  },
+  {
+    "n": 113,
+    "title": "489C – Given Length and Sum of Digits",
+    "url": "https://codeforces.com/problemset/problem/489/C",
+    "phase": 6,
+    "phaseName": "Upper intermediate",
+    "rating": "1200–1400"
+  },
+  {
+    "n": 114,
+    "title": "466C – Number of Ways",
+    "url": "https://codeforces.com/problemset/problem/466/C",
+    "phase": 6,
+    "phaseName": "Upper intermediate",
+    "rating": "1200–1400"
+  },
+  {
+    "n": 115,
+    "title": "474D – Flowers",
+    "url": "https://codeforces.com/problemset/problem/474/D",
+    "phase": 6,
+    "phaseName": "Upper intermediate",
+    "rating": "1200–1400"
+  },
+  {
+    "n": 116,
+    "title": "706C – Hard Problem",
+    "url": "https://codeforces.com/problemset/problem/706/C",
+    "phase": 6,
+    "phaseName": "Upper intermediate",
+    "rating": "1200–1400"
+  },
+  {
+    "n": 117,
+    "title": "1367D – Task On The Board",
+    "url": "https://codeforces.com/problemset/problem/1367/D",
+    "phase": 6,
+    "phaseName": "Upper intermediate",
+    "rating": "1200–1400"
+  },
+  {
+    "n": 118,
+    "title": "1520D – Same Differences",
+    "url": "https://codeforces.com/problemset/problem/1520/D",
+    "phase": 6,
+    "phaseName": "Upper intermediate",
+    "rating": "1200–1400"
+  },
+  {
+    "n": 119,
+    "title": "1520E – Arranging The Sheep",
+    "url": "https://codeforces.com/problemset/problem/1520/E",
+    "phase": 6,
+    "phaseName": "Upper intermediate",
+    "rating": "1200–1400"
+  },
+  {
+    "n": 120,
+    "title": "1611C – Polycarp Recovers the Permutation",
+    "url": "https://codeforces.com/problemset/problem/1611/C",
+    "phase": 6,
+    "phaseName": "Upper intermediate",
+    "rating": "1200–1400"
+  },
+  {
+    "n": 121,
+    "title": "1702C – Train and Queries",
+    "url": "https://codeforces.com/problemset/problem/1702/C",
+    "phase": 6,
+    "phaseName": "Upper intermediate",
+    "rating": "1200–1400"
+  },
+  {
+    "n": 122,
+    "title": "1791D – Distinct Split",
+    "url": "https://codeforces.com/problemset/problem/1791/D",
+    "phase": 6,
+    "phaseName": "Upper intermediate",
+    "rating": "1200–1400"
+  },
+  {
+    "n": 123,
+    "title": "1850D – Balanced Round",
+    "url": "https://codeforces.com/problemset/problem/1850/D",
+    "phase": 6,
+    "phaseName": "Upper intermediate",
+    "rating": "1200–1400"
+  },
+  {
+    "n": 124,
+    "title": "1862C – Flower City Fence",
+    "url": "https://codeforces.com/problemset/problem/1862/C",
+    "phase": 6,
+    "phaseName": "Upper intermediate",
+    "rating": "1200–1400"
+  },
+  {
+    "n": 125,
+    "title": "1873E – Building an Aquarium",
+    "url": "https://codeforces.com/problemset/problem/1873/E",
+    "phase": 6,
+    "phaseName": "Upper intermediate",
+    "rating": "1200–1400"
+  },
+  {
+    "n": 126,
+    "title": "474E – Pillars",
+    "url": "https://codeforces.com/problemset/problem/474/E",
+    "phase": 7,
+    "phaseName": "Medium problem-solving",
+    "rating": "1400–1600"
+  },
+  {
+    "n": 127,
+    "title": "580D – Kefa and Dishes",
+    "url": "https://codeforces.com/problemset/problem/580/D",
+    "phase": 7,
+    "phaseName": "Medium problem-solving",
+    "rating": "1400–1600"
+  },
+  {
+    "n": 128,
+    "title": "706D – Vasiliy's Multiset",
+    "url": "https://codeforces.com/problemset/problem/706/D",
+    "phase": 7,
+    "phaseName": "Medium problem-solving",
+    "rating": "1400–1600"
+  },
+  {
+    "n": 129,
+    "title": "977C – Less or Equal",
+    "url": "https://codeforces.com/problemset/problem/977/C",
+    "phase": 7,
+    "phaseName": "Medium problem-solving",
+    "rating": "1400–1600"
+  },
+  {
+    "n": 130,
+    "title": "1114C – Yet Another Array Partitioning Task",
+    "url": "https://codeforces.com/problemset/problem/1114/C",
+    "phase": 7,
+    "phaseName": "Medium problem-solving",
+    "rating": "1400–1600"
+  },
+  {
+    "n": 131,
+    "title": "1201C – Maximum Median",
+    "url": "https://codeforces.com/problemset/problem/1201/C",
+    "phase": 7,
+    "phaseName": "Medium problem-solving",
+    "rating": "1400–1600"
+  },
+  {
+    "n": 132,
+    "title": "1249C2 – Good Numbers (hard version)",
+    "url": "https://codeforces.com/problemset/problem/1249/C2",
+    "phase": 7,
+    "phaseName": "Medium problem-solving",
+    "rating": "1400–1600"
+  },
+  {
+    "n": 133,
+    "title": "1294C – Product of Three Numbers",
+    "url": "https://codeforces.com/problemset/problem/1294/C",
+    "phase": 7,
+    "phaseName": "Medium problem-solving",
+    "rating": "1400–1600"
+  },
+  {
+    "n": 134,
+    "title": "1353E – K-periodic Garland",
+    "url": "https://codeforces.com/problemset/problem/1353/E",
+    "phase": 7,
+    "phaseName": "Medium problem-solving",
+    "rating": "1400–1600"
+  },
+  {
+    "n": 135,
+    "title": "1374D – Zero Remainder Array",
+    "url": "https://codeforces.com/problemset/problem/1374/D",
+    "phase": 7,
+    "phaseName": "Medium problem-solving",
+    "rating": "1400–1600"
+  },
+  {
+    "n": 136,
+    "title": "1385C – Make It Good",
+    "url": "https://codeforces.com/problemset/problem/1385/C",
+    "phase": 7,
+    "phaseName": "Medium problem-solving",
+    "rating": "1400–1600"
+  },
+  {
+    "n": 137,
+    "title": "1398C – Good Subarrays",
+    "url": "https://codeforces.com/problemset/problem/1398/C",
+    "phase": 7,
+    "phaseName": "Medium problem-solving",
+    "rating": "1400–1600"
+  },
+  {
+    "n": 138,
+    "title": "1418C – Mortal Kombat Tower",
+    "url": "https://codeforces.com/problemset/problem/1418/C",
+    "phase": 7,
+    "phaseName": "Medium problem-solving",
+    "rating": "1400–1600"
+  },
+  {
+    "n": 139,
+    "title": "1490D – Permutation Transformation",
+    "url": "https://codeforces.com/problemset/problem/1490/D",
+    "phase": 7,
+    "phaseName": "Medium problem-solving",
+    "rating": "1400–1600"
+  },
+  {
+    "n": 140,
+    "title": "1512C – A-B Palindrome",
+    "url": "https://codeforces.com/problemset/problem/1512/C",
+    "phase": 7,
+    "phaseName": "Medium problem-solving",
+    "rating": "1400–1600"
+  },
+  {
+    "n": 141,
+    "title": "1538C – Number of Pairs",
+    "url": "https://codeforces.com/problemset/problem/1538/C",
+    "phase": 7,
+    "phaseName": "Medium problem-solving",
+    "rating": "1400–1600"
+  },
+  {
+    "n": 142,
+    "title": "1593C – Save More Mice",
+    "url": "https://codeforces.com/problemset/problem/1593/C",
+    "phase": 7,
+    "phaseName": "Medium problem-solving",
+    "rating": "1400–1600"
+  },
+  {
+    "n": 143,
+    "title": "1613C – Poisoned Dagger",
+    "url": "https://codeforces.com/problemset/problem/1613/C",
+    "phase": 7,
+    "phaseName": "Medium problem-solving",
+    "rating": "1400–1600"
+  },
+  {
+    "n": 144,
+    "title": "1676E – Eating Queries",
+    "url": "https://codeforces.com/problemset/problem/1676/E",
+    "phase": 7,
+    "phaseName": "Medium problem-solving",
+    "rating": "1400–1600"
+  },
+  {
+    "n": 145,
+    "title": "1741C – Minimize the Thickness",
+    "url": "https://codeforces.com/problemset/problem/1741/C",
+    "phase": 7,
+    "phaseName": "Medium problem-solving",
+    "rating": "1400–1600"
+  },
+  {
+    "n": 146,
+    "title": "1760E – Binary Inversions",
+    "url": "https://codeforces.com/problemset/problem/1760/E",
+    "phase": 7,
+    "phaseName": "Medium problem-solving",
+    "rating": "1400–1600"
+  },
+  {
+    "n": 147,
+    "title": "1791E – Negatives and Positives",
+    "url": "https://codeforces.com/problemset/problem/1791/E",
+    "phase": 7,
+    "phaseName": "Medium problem-solving",
+    "rating": "1400–1600"
+  },
+  {
+    "n": 148,
+    "title": "1851C – Tiles Comeback",
+    "url": "https://codeforces.com/problemset/problem/1851/C",
+    "phase": 7,
+    "phaseName": "Medium problem-solving",
+    "rating": "1400–1600"
+  },
+  {
+    "n": 149,
+    "title": "1872D – Plus Minus Permutation",
+    "url": "https://codeforces.com/problemset/problem/1872/D",
+    "phase": 7,
+    "phaseName": "Medium problem-solving",
+    "rating": "1400–1600"
+  },
+  {
+    "n": 150,
+    "title": "1899C – Yarik and Array",
+    "url": "https://codeforces.com/problemset/problem/1899/C",
+    "phase": 7,
+    "phaseName": "Medium problem-solving",
+    "rating": "1400–1600"
+  }
+];
+const phases=[
+ ["Beginner foundations","800 · 20 problems","Input/output, variables, conditions, loops, basic strings and arrays."],
+ ["Basic implementation","800–900 · 20 problems","Lists, indexing, counting, sorting, simulation."],
+ ["Stronger logic","900–1000 · 20 problems","Mathematical reasoning, sorting, greedy introduction, strings."],
+ ["Intermediate implementation","1000–1100 · 20 problems","Frequency counting, array traversal, greedy thinking, prefix patterns."],
+ ["Problem-solving patterns","1100–1200 · 20 problems","Greedy, number theory, binary search introduction, two pointers."],
+ ["Upper intermediate","1200–1400 · 25 problems","Prefix sums, binary search, two pointers, greedy, maps and sets."],
+ ["Medium problem-solving","1400–1600 · 25 problems","Advanced greedy, binary search on answer, dynamic programming, constructive algorithms and data structures."]
+];
+const $=id=>document.getElementById(id);let completed=new Set(),openPhases=new Set(),expanded=false,registerMode=false,user=null;
+const encouragements=["Consistency beats intensity. A little practice today is enough.","You don't need to solve everything today. Just begin.","Every bug you fix is a little lesson that stays with you.","Progress is quiet. Keep going anyway.","One accepted submission at a time.","It's okay to find it difficult. That's how your brain grows."];
+function toast(message){$('toast').textContent=message;$('toast').classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').classList.remove('show'),2600)}
+async function api(path,options={}){const res=await fetch('/api/'+path,{credentials:'same-origin',headers:{'Content-Type':'application/json',...(options.headers||{})},...options});let data={};try{data=await res.json()}catch{}if(!res.ok)throw new Error(data.error||'Something went wrong. Please try again.');return data}
+function setTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem('cf150-theme',t);$('themeToggle').textContent=t==='dark'?'☼':'◐'}
+setTheme(localStorage.getItem('cf150-theme')|| (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+$('themeToggle').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+function authMode(){registerMode=!registerMode;$('authTitle').textContent=registerMode?'Create your space.':'Welcome back.';$('authSubtitle').textContent=registerMode?'Choose a username and password. That’s all.':'Sign in and pick up where you left off.';$('authSubmit').textContent=registerMode?'Create account':'Continue';$('switchText').textContent=registerMode?'Already have an account?':'New here?';$('switchAuth').textContent=registerMode?'Sign in':'Create an account';$('password').autocomplete=registerMode?'new-password':'current-password';$('authError').textContent=''}
+$('switchAuth').onclick=authMode;
+$('authForm').onsubmit=async e=>{e.preventDefault();$('authSubmit').disabled=true;$('authSubmit').innerHTML='<span class="spinner"></span>';$('authError').textContent='';try{const payload={username:$('username').value.trim(),password:$('password').value};const r=await api(registerMode?'auth/register':'auth/login',{method:'POST',body:JSON.stringify(payload)});user=r.user;await enterApp()}catch(err){$('authError').textContent=err.message}finally{$('authSubmit').disabled=false;$('authSubmit').textContent=registerMode?'Create account':'Continue'}};
+async function enterApp(){ $('authScreen').classList.add('hidden');$('appShell').classList.remove('hidden');$('userChip').textContent='@'+user.username;$('welcomeName').textContent=user.username;$('cfHandle').value=user.cfHandle||'';const p=await api('progress');completed=new Set(p.completed||[]);openPhases=new Set([1]);$('encouragement').textContent=encouragements[Math.floor(Math.random()*encouragements.length)];render();updateStats();}
+async function boot(){try{const r=await api('auth/me');user=r.user;await enterApp()}catch{$('authScreen').classList.remove('hidden');$('appShell').classList.add('hidden')}}
+$('logoutBtn').onclick=async()=>{try{await api('auth/logout',{method:'POST',body:'{}'})}catch{}user=null;completed.clear();$('appShell').classList.add('hidden');$('authScreen').classList.remove('hidden');$('password').value='';toast('Signed out. See you soon!')};
+function updateStats(){const n=completed.size,pct=Math.round(n/150*100);$('totalDone').textContent=n;$('remainingCount').textContent=150-n;$('percentDone').textContent=pct+'%';$('overallFill').style.width=pct+'%';$('progressMessage').textContent=n===0?'Every solved problem is a small win.':n===150?'You did it. All 150 problems. Incredible.':pct<25?'You’ve started. That’s the hardest part.':pct<50?'Look at you, building momentum.':pct<75?'You’re well on your way. Keep that rhythm.':'The finish line is getting closer.';const next=problems.find(p=>!completed.has(p.n));if(next){$('nextTitle').textContent=next.title;$('nextMeta').textContent=`Problem ${next.n} · ${next.phaseName} · Rating ${next.rating}`;$('nextLink').href=next.url;$('focusPhase').textContent=`Phase ${next.phase} of 7`}else{$('nextTitle').textContent='The whole roadmap is complete!';$('nextMeta').textContent='150 problems solved. Take a moment to enjoy this.';$('nextLink').classList.add('hidden');$('focusPhase').textContent='All done ✨'}}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){const q=$('search').value.trim().toLowerCase(),pf=$('phaseFilter').value,sf=$('statusFilter').value;const grid=$('phaseGrid');grid.innerHTML='';phases.forEach((phase,i)=>{const num=i+1,all=problems.filter(p=>p.phase===num),items=all.filter(p=>(pf==='all'||pf===String(num))&&(sf==='all'||(sf==='done'&&completed.has(p.n))||(sf==='todo'&&!completed.has(p.n)))&&(!q||(`${p.n} ${p.title} ${p.phaseName}`.toLowerCase().includes(q))));if(!items.length)return;const done=all.filter(p=>completed.has(p.n)).length,card=document.createElement('article');card.className='phase-card'+(openPhases.has(num)?' open':'');card.innerHTML=`<div class="phase-top" role="button" tabindex="0" aria-expanded="${openPhases.has(num)}"><div class="phase-orb">${String(num).padStart(2,'0')}</div><div class="phase-info"><div class="phase-name">${phase[0]}</div><div class="phase-desc">${phase[2]}</div></div><div class="phase-count">${done}/${all.length} <span style="font-size:15px;margin-left:5px">${openPhases.has(num)?'−':'+'}</span></div></div><div class="phase-progress"><span style="width:${done/all.length*100}%"></span></div><div class="phase-list"></div>`;const top=card.querySelector('.phase-top'),list=card.querySelector('.phase-list');const toggle=()=>{if(openPhases.has(num))openPhases.delete(num);else openPhases.add(num);card.classList.toggle('open',openPhases.has(num));top.setAttribute('aria-expanded',String(openPhases.has(num)));top.querySelector('.phase-count span').textContent=openPhases.has(num)?'−':'+'};top.onclick=toggle;top.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}};items.forEach(p=>{const row=document.createElement('div');row.className='problem-row'+(completed.has(p.n)?' done':'');row.innerHTML=`<input class="tick" type="checkbox" aria-label="Mark ${escapeHtml(p.title)} solved" ${completed.has(p.n)?'checked':''}><div><a class="problem-link" href="${p.url}" target="_blank" rel="noopener">${escapeHtml(p.title)}</a><div class="problem-meta">Problem ${p.n} · ${escapeHtml(p.phaseName)}</div></div><span class="problem-rating">${escapeHtml(p.rating)}</span>`;const cb=row.querySelector('input');cb.onchange=()=>toggleProblem(p.n,cb.checked,row);list.append(row)});grid.append(card)});if(!grid.children.length)grid.innerHTML='<div class="info-card" style="grid-column:1/-1;text-align:center;color:var(--muted)">Nothing here yet. Try another search or filter.</div>';updateStats()}
+async function toggleProblem(n,done,row){const cb=row.querySelector('input');cb.disabled=true;try{await api('progress',{method:'POST',body:JSON.stringify({problemN:n,completed:done})});if(done)completed.add(n);else completed.delete(n);render();if(done){toast(completed.size%10===0?`${completed.size} problems! Look at you go ✨`:'Nice work. One more little win.');celebrate(row)}else toast('Progress updated. Keep going at your pace.')}catch(e){cb.checked=!done;toast(e.message)}finally{cb.disabled=false}}
+function celebrate(el){const r=el.getBoundingClientRect(),colors=['#6da5ff','#9d86ee','#55c995','#f3bf69','#f28ca8'];for(let i=0;i<18;i++){const bit=document.createElement('i');bit.className='confetti';bit.style.left=(r.left+Math.random()*Math.max(30,r.width))+'px';bit.style.top=(r.top+10)+'px';bit.style.background=colors[i%colors.length];bit.style.setProperty('--dx',(Math.random()*150-75)+'px');bit.style.setProperty('--dy',(Math.random()*-130-25)+'px');document.body.append(bit);setTimeout(()=>bit.remove(),1250)}}
+$('search').oninput=render;$('phaseFilter').onchange=render;$('statusFilter').onchange=render;phases.forEach((p,i)=>{const o=document.createElement('option');o.value=String(i+1);o.textContent=`Phase ${i+1} · ${p[0]}`;$('phaseFilter').append(o)});
+$('expandBtn').onclick=()=>{expanded=!expanded;openPhases=expanded?new Set([1,2,3,4,5,6,7]):new Set();$('expandBtn').textContent=expanded?'Collapse all':'Expand all';render()};$('continueBtn').onclick=()=>{const next=problems.find(p=>!completed.has(p.n));if(next){$('phaseFilter').value='all';$('statusFilter').value='all';$('search').value='';openPhases=new Set([next.phase]);render();document.getElementById('roadmap').scrollIntoView({behavior:'smooth',block:'start'})}else toast('A complete journey. Be proud of this!')};
+$('saveHandle').onclick=async()=>{const handle=$('cfHandle').value.trim();$('syncStatus').textContent='Saving…';try{const r=await api('handle',{method:'POST',body:JSON.stringify({handle})});$('cfHandle').value=r.cfHandle||'';$('syncStatus').textContent=handle?'Saved. You can sync your public accepted submissions.':'Codeforces handle removed.';toast('Codeforces handle saved.')}catch(e){$('syncStatus').textContent=e.message}};
+$('syncBtn').onclick=async()=>{const b=$('syncBtn');b.disabled=true;b.innerHTML='<span class="spinner"></span> Checking';$('syncStatus').textContent='Checking your public submissions on Codeforces…';try{const r=await api('sync',{method:'POST',body:'{}'});completed=new Set(r.completed||[]);render();$('syncStatus').textContent=`Checked ${r.scanned} submissions · ${r.matched} roadmap problems matched. Your progress is up to date.`;toast(r.matched?`Synced ${r.matched} accepted roadmap problems ✨`:'No new accepted roadmap problems found.')}catch(e){$('syncStatus').textContent=e.message}finally{b.disabled=false;b.textContent='↻ Sync submissions'}};
+boot();
+</script>
+</body></html>
